@@ -11,117 +11,130 @@
 </p>
 <p align="center"><strong>English</strong> · <a href="README.ko.md">한국어</a></p>
 
-Reading Shelf turns a Zotero collection into a bookshelf. See each paper's preview, put papers in the order you plan to read them, track what you are reading, and sort them with an Eisenhower (urgent/important) layout. Everything stays inside Zotero.
+Reading Shelf is a visual reading planner for Zotero that turns your collections into interactive bookshelves. Preview papers, organize your reading list, track your reading progress, and prioritize papers by importance and urgency with the Eisenhower method — all within Zotero.
 
 ### Why I made it
 
-I study by reading papers, and as my library grew it became hard to see at a glance which papers I actually needed to study. Deciding which of them to focus on and plan around was an even bigger obstacle. A long table answered neither question. I built Reading Shelf to answer both, and it has helped me far more than I expected. I hope it helps you too.
+I often study by reading research papers. As my library grew, it became harder to see which papers I needed to read, decide which ones deserved more attention, and plan my reading around them.
 
-## Install
+The standard table view didn't fit the way I study, so I built Reading Shelf to make this easier. It has helped me more than I expected, and I hope it helps others with the same problem.
+
+## Installation
 
 1. Download `zotero-reading-shelf-1.5.2.xpi` from the [latest release](https://github.com/4season/zotero-reading-shelf/releases/latest).
 2. In Zotero, choose **Tools → Plugins → ⚙ → Install Plugin From File…** and select the file.
-3. Select a collection and click **Gallery**. Click **Table** to go back to the normal list.
+3. Select a collection and click **Gallery**. To return to the standard list, click **Table**.
 
-Requires Zotero 10.x. Your settings from earlier versions are kept.
+Reading Shelf requires Zotero 10.x.
 
-**Updating:** Zotero can update the plugin automatically if automatic plugin updates are turned on. **Coming from 1.2.x?** Version 1.3.0 has a new add-on ID, so it is not offered as an automatic update. Remove the old Reading Shelf in **Tools → Plugins**, then install 1.3.0 as above. Your settings, statuses, reading order and notes are carried over.
+**Updates:** If automatic plugin updates are turned on in Zotero, new versions are installed automatically. Your settings are kept.
 
-**Language:** The plugin starts in English. For Korean (한국어), open Zotero's settings, choose **Reading Shelf**, and set **Language** to 한국어.
+**Upgrading from 1.2.x:** Version 1.3.0 introduced a new add-on ID, so Zotero does not offer it as an update to 1.2.x. Remove the old Reading Shelf in **Tools → Plugins**, then install the latest version as described above. On first start, it carries over your settings, reading statuses, importance and urgency, reading order, per-collection modes and collection notes.
 
-If another gallery plugin is installed and the two overlap, turn one of them off.
+**Language:** The interface is in English by default. To switch to Korean, open Zotero's settings, choose **Reading Shelf**, and set **Language** to 한국어.
 
-## What you can do
+If you use another gallery plugin and the two overlap, turn one of them off.
 
-### Arrange your reading list
+## Features
+
+### Organize your reading list
 
 <p align="center"><img src="docs/images/core-article-bookshelf.gif" width="100%" alt="Dragging a paper into the reading list on the bookshelf in Zotero"></p>
 
-- **Bookshelf:** papers you plan to read or are reading appear first, in your order. Other papers appear under *Unordered items*, and finished ones under *Completed*.
-- **Reorder:** drag a card, or use the + / − button on the card. With the − button focused (Tab to it), Alt + ←/→ moves the card.
+- **Bookshelf:** Papers you plan to read or are reading appear first, under *Reading order*, in the order you set. Other items appear under *Unordered items*, and finished papers under *Completed*.
+- **Reorder:** Drag a card, or use the + / − button on the card. You can also focus the − button with Tab and press Alt + ←/→ to move the card.
 - **Reading progress:** PDF cards show a progress bar based on the last page you read.
-- **Reading status:** *No status*, *To read*, *Reading* or *Completed*. Change it from the card or from the status column in the table. Clearing the status removes the paper from your reading list.
-- **Importance and urgency:** ★ marks importance and ◷ marks urgency. They are separate from status, so they stay as they are when you change a paper's status. A ★ or ◷ that is off appears only when you hover over the card (or focus it with the keyboard); one that is on always stays visible. You can turn this off in the settings. Standalone notes and files in a collection get ★ and ◷ too (but no reading status), so they can be placed in the Eisenhower lanes like papers.
-- Putting a paper in the reading list sets it to *To read* (a paper already marked *Reading* stays that way). Moving it to *Unordered items* clears its status. Moving a *Completed* paper back to the reading list sets it to *To read*.
-- Opening a paper in Zotero's own reader marks it *Reading*. Optionally, the status can be cleared when you close its last reader tab (off by default; PDF readers outside Zotero are not detected).
+- **Reading status:** Each paper is *No status*, *To read*, *Reading* or *Completed*. Change it on the card or in the status column of the table. Clearing the status removes the paper from your reading list.
+- **Importance and urgency:** ★ marks importance and ◷ marks urgency. They are stored separately from the reading status, so changing a paper's status does not change them. Unset ★ and ◷ buttons appear only when you hover over a card or focus it with the keyboard; set ones are always visible. You can turn this off in the settings. Standalone notes and files in a collection can also be marked with ★ and ◷ (but have no reading status), so they can be placed in the Eisenhower sections like papers.
+- **Status changes when you move a paper:** Adding a paper to the reading list sets it to *To read*, unless it is already *Reading*. Moving it to *Unordered items* clears its status. Moving a *Completed* paper back to the reading list sets it to *To read*.
+- **Status changes when you read:** Opening a paper in Zotero's built-in reader sets it to *Reading*. An optional setting returns it to its previous status when you close its last reader tab (off by default). Reading in PDF viewers outside Zotero is not detected.
 
-### Eisenhower layout
+### Eisenhower mode
 
-Use the mode button next to **Sort** to switch the bookshelf to an Eisenhower layout: *Urgent & important* and *Important, not urgent* sit side by side, with the *Reading queue* below. Drag papers between them. Switch the same button back to return to the bookshelf.
+Prioritize papers by importance and urgency. The **Eisenhower** button next to **Sort** switches the bookshelf to the Eisenhower layout: *Urgent & important* and *Important, not urgent* side by side, with the *Reading queue* and *Other items* below. Drag papers between sections to reclassify them. Click the button again to return to the bookshelf.
 
 <p align="center"><img src="docs/images/core-article-eisenhower.gif" width="100%" alt="Switching to the Eisenhower layout and moving papers between lanes in Zotero"></p>
 
-A paper marked ★ (and ◷) sits in its lane because of those marks. The **−** button takes it off the reading order and clears its status, but it stays in the lane until you turn ★/◷ off or drag it to *Other items*; the button's tooltip says so.
+Papers are placed in their sections based on their importance (★) and urgency (◷). The **−** button removes a paper from the reading order and clears its status, but the paper stays in its section until you turn off ★/◷ or drag it to *Other items*. The button's tooltip explains this.
 
-By default the layout you pick applies to all collections. To remember a separate layout for each collection, turn on **Remember Eisenhower / bookshelf mode per collection** in the settings. The **Eisenhower mode** checkbox in the settings always shows the same mode as the mode button; with per-collection memory on, it applies to the collection selected in Zotero.
+By default, the mode you choose applies to all collections. To keep a separate mode for each collection, turn on **Remember Eisenhower / bookshelf / presentation mode per collection** in the settings. The **Eisenhower mode** checkbox in the settings always matches the **Eisenhower** button; with per-collection settings on, it applies to the collection selected in Zotero.
 
 ### Presentation mode
 
 <p align="center"><img src="docs/images/presentation-mode.gif" width="100%" alt="Turning on presentation mode and dragging a paper into the presentation lane in Zotero"></p>
 
-For journal clubs, lab meetings and seminars: turn on **Presentation mode** in the settings (or with the button next to the mode switch) to add a lane for the paper you will present, at the far left (above the shelf in bookshelf mode). Drop one or more papers there, or set their status to *Selected*. Opening a selected paper keeps it in the lane. Optional settings treat *Selected* papers as important and urgent, and return them to their previous status when the mode is turned off. Like the Eisenhower layout, it can be remembered per collection.
+Prepare for journal clubs, lab meetings and seminars. Turn on **Presentation mode** in the settings, or click the **Presentation** button in the gallery, to add a section for the papers you will present. It appears at the far left in Eisenhower mode and above the shelf in the bookshelf.
 
-### Homepage for a collection with subcollections
+Drag one or more papers into it, or set their status to *Selected*. Opening a selected paper keeps it in the section. Additional options can treat *Selected* papers as important and urgent, and return them to their previous status when presentation mode is turned off. Like Eisenhower mode, presentation mode can be remembered per collection.
+
+### Collection overview
 
 <p align="center"><img src="docs/images/homepage-en.jpg" width="100%" alt="A top-level collection shown as a homepage: one card per subcollection with its mode and reading progress, then the papers filed directly in the collection"></p>
 
-A top-level collection that has subcollections opens on a dashboard. Each subcollection gets a card with its layout (Eisenhower, presentation), the number of papers, a progress bar and counts per reading status, plus the papers selected for presentation. Click a card, or press Enter, to open that subcollection. Below the dashboard, the usual layouts arrange only the papers filed directly in the top-level collection. The **Homepage** button turns it off for one collection; the setting turns it off everywhere.
+See every subcollection's progress at a glance. A top-level collection that has subcollections opens on a dashboard with one card per subcollection. Each card shows the subcollection's modes (Eisenhower, presentation), its number of papers, a progress bar with counts for each reading status, and the papers selected for presentation. Click a card, or press Enter, to open that subcollection.
 
-### See notes and attachments at a glance
+Below the dashboard, the papers filed directly in the top-level collection are arranged in the usual layout. To turn the dashboard off for one collection, click the **Homepage** button; to turn it off everywhere, clear **Homepage mode** in the settings.
+
+### Notes and attachments at a glance
 
 <p align="center"><img src="docs/images/core-article-attachments.gif" width="100%" alt="Opening a paper&#39;s notes and attachments right under it, then right-clicking one in Zotero"></p>
 
-Click a paper that has notes or more than one attachment and they fan out as cards right beside it, with previews, so you can see what is attached without opening anything. Right-click any card, including these child cards, for Zotero's usual context menu (open in a new tab or window, show in Finder or in the library, and more). Double-click to open an attachment or note. Click an empty area to fold them away again. The opened paper follows you when you switch between **Gallery** and **Table**: open in one, and it is open in the other too, and closing it in one closes it in the other.
+See what is attached to a paper without opening anything. Click a paper that has notes or more than one attachment, and they expand into cards with previews right beside it.
+
+- Double-click a card to open the attachment or note.
+- Right-click any card, including these expanded cards, for Zotero's usual context menu (open in a new tab or window, show in Finder or in the library, and more).
+- Click an empty area to collapse them.
+
+The expanded state is preserved when you switch between the **Gallery** and **Table** views: expanding or collapsing a paper in one view does the same in the other. You can turn this feature off in the settings.
 
 ### Collection notes
 
-Double-click the note at the top of a collection to edit it. Markdown and LaTeX are supported:
+Each collection can have a note at the top. Double-click the note to edit it. Markdown and LaTeX are supported:
 
 - Inline math: `$…$` or `\(…\)`
-- Equations on their own lines: `$$…$$` or `\[…\]`
+- Display math: `$$…$$` or `\[…\]`
 - Save with Ctrl/Cmd + Enter; cancel with Esc.
 
-Notes longer than 100,000 characters are shown as plain text so Zotero stays responsive; the text itself is never changed.
+To keep Zotero responsive, notes longer than 100,000 characters are shown as plain text. The text itself is not changed.
 
-### Customize
+### Settings
 
 Open Zotero's settings and choose **Reading Shelf** to:
 
-- change card size, sorting, and which buttons and controls are shown (including the mode button);
-- show the publication year next to the authors, e.g. *Raetzn et al. (2026)* (on by default), and set the text size of titles and of the author line separately (small, medium, large, extra large). These sizes apply on top of the card size slider;
-- hide the reading progress bar under a paper, or only its percentage;
-- choose whether animations follow your system's "reduce motion" setting (the default), are always on, or are off. This helps on Windows, where animations are often switched off by the system;
-- set colors for *To read*, *Reading* and *Completed*, the ★ and ◷ buttons, and the Eisenhower borders, by color picker or `#RRGGBB` code, and reset one group or all colors;
-- adjust preview shadows (off, soft, medium, strong; dark mode optional).
+- change the card size, sorting, and which buttons and controls are shown (including the mode buttons);
+- show the publication year next to the authors, e.g. *Raetzn et al. (2026)* (on by default);
+- set the text size of titles and of the author line separately (small, medium, large, extra large). These sizes apply on top of the card size;
+- hide the reading progress bar, or only its percentage;
+- choose whether animations follow your system's "reduce motion" setting (the default), are always on, or are off. This helps on Windows, where animations are often turned off by the system;
+- set the colors of *To read*, *Reading* and *Completed*, the ★ and ◷ buttons, and the Eisenhower section borders with a color picker or a `#RRGGBB` code, and reset one group or all colors;
+- adjust preview shadows (off, soft, medium, strong; optionally also in dark mode).
 
-Settings that depend on another option are greyed out but keep their values.
+Settings that depend on another option are grayed out while that option is off, but keep their values.
 
 ## Your data and privacy
 
-- Reading order, collection notes, modes and statuses are saved on your computer in Zotero's preferences. This plugin does not sync them to other computers.
-- Preview images are cached in a `reading-shelf-thumbnails` folder inside your Zotero data folder. They can be deleted at any time and are regenerated as needed. Earlier versions used a folder named `syllabus-lite-thumbnails`, which is no longer used and can be deleted.
+- Reading order, collection notes, modes and statuses are saved on your computer in Zotero's preferences. The plugin does not sync them to other computers.
+- Preview images are cached in the `reading-shelf-thumbnails` folder inside your Zotero data folder. You can delete them at any time; they are recreated when needed. Earlier versions used a `syllabus-lite-thumbnails` folder, which is no longer used and can be deleted.
 - Your files are never uploaded anywhere.
 
-## Known limits
+## Known limitations
 
-- Tested on macOS with Zotero 10.0.8 and on Windows 11 (over Remote Desktop). Linux has not been tried with the installed Zotero app.
-- On Windows, animations can look switched off because the system has them off, which is common over Remote Desktop and in virtual machines. Set **Appearance → Animations** to *Always on* in the settings to use them anyway.
-- Previews work for PDFs, EPUBs and images. Encrypted or unsupported files may show no preview. On macOS, Quick Look (and Poppler, if you have installed it) is used as a fallback.
+- Tested on macOS with Zotero 10.0.8 and on Windows 11 (over Remote Desktop). Compatibility with the Zotero desktop application on Linux has not yet been tested.
+- On Windows, animations may not appear if they are turned off in the system, which is common over Remote Desktop and in virtual machines. To use them anyway, set **Appearance → Animations → Use animations** to *Always on* in the settings.
+- Previews are available for PDFs, EPUBs and images. Encrypted or unsupported files may have no preview. On macOS, Quick Look (and Poppler, if installed) is used as a fallback.
 
 ## Feedback and language
 
 Questions, bug reports and ideas are welcome in [Issues](https://github.com/4season/zotero-reading-shelf/issues) and [Discussions](https://github.com/4season/zotero-reading-shelf/discussions).
 
-I'm Korean and English is not my first language, so a few things may come across differently from what I mean:
+English is not my first language, so some of my wording may sound a little unusual. I may occasionally use translation tools, and replies may take longer because of the language difference and my time zone (Korea, UTC+9).
 
-- **Replies can take longer.** I'm in Korea (UTC+9), so my daytime may be your night, and writing in English takes me extra time.
-- **My wording may sound blunt, too formal or a little odd.** I may use a translation tool. No rudeness or coldness is intended, and if a sentence of mine is unclear, please ask and I will rephrase it.
-- **Korean is welcome** in issues and discussions. I'm happy to answer in Korean or in English, whichever you prefer.
+If anything I write is unclear, please feel free to ask. Feedback is welcome in both English and Korean, and I'm happy to reply in whichever you prefer.
 
 ## License and credits
 
-Reading Shelf is free software under **AGPL-3.0-only**. It builds on [Zotero Syllabus](https://github.com/janbaykara/zotero-syllabus) by Jan Baykara and contributors, and was inspired by [ZoteroThumbLibrary](https://github.com/gchapron/ZoteroThumbLibrary) by Guillaume Chapron; both are AGPLv3. Bundled markdown-it and KaTeX are MIT-licensed. See [NOTICE.md](NOTICE.md) for details.
+Reading Shelf is free software licensed under **AGPL-3.0-only**. It is based on [Zotero Syllabus](https://github.com/janbaykara/zotero-syllabus) by Jan Baykara and contributors, and was inspired by [ZoteroThumbLibrary](https://github.com/gchapron/ZoteroThumbLibrary) by Guillaume Chapron; both are licensed under AGPLv3. The bundled markdown-it and KaTeX libraries are MIT-licensed. See [NOTICE.md](NOTICE.md) for details.
 
-Reading Shelf is an independent plugin and is not affiliated with Zotero. Zotero is a registered trademark of the Corporation for Digital Scholarship.
+Reading Shelf is an independent third-party plugin and is not an official Zotero product. Zotero is a registered trademark of the Corporation for Digital Scholarship.
 
 Developers: see [CONTRIBUTING.md](CONTRIBUTING.md) for building, testing and releasing.

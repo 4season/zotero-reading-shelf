@@ -49,7 +49,7 @@ function motionReduced(win) {
 const UI_KO = {
   "On":"켜짐", "Off":"꺼짐", "Bookshelf":"일반 서재", "Eisenhower":"아이젠하워", "No status":"상태 없음", "To read":"읽을 예정", "Reading":"읽는 중", "Completed":"완료됨", "Selected":"선정됨", "Presentation":"발표", "Sort all items":"전체 자료 정렬", "Drag the paper to present here.":"발표할 논문을 여기에 놓으세요.", "No completed items.":"완료한 자료가 없습니다.", "Important":"중요", "Urgent":"긴급",
   "Gallery":"갤러리", "Table":"테이블", "Reading order":"읽기 목록", "Unordered items":"미분류 자료",
-  "Card size":"자료 크기", "Sort ▾":"정렬 ▾", "Table order":"테이블 순서", "Title":"제목", "Author":"저자", "Year":"연도", "Added":"추가일", "Date added":"추가일",
+  "Card size":"카드 크기", "Sort ▾":"정렬 ▾", "Table order":"테이블 순서", "Title":"제목", "Author":"저자", "Year":"연도", "Added":"추가일", "Date added":"추가일",
   "Save":"저장", "Cancel":"취소", "Child note":"부속 노트", "Note":"노트", "Preview":"미리보기",
   "No creator in Zotero":"등록된 저자 없음", "No preview":"미리보기 없음", "No attachment":"첨부파일 없음", "Web link":"웹 링크", "Web snapshot":"웹 스냅샷", "Image":"이미지", "File":"파일", "Untitled note":"제목 없는 노트",
   "Add a collection description…":"컬렉션 설명을 입력하세요…", "Add a collection description...":"컬렉션 설명을 입력하세요…",
