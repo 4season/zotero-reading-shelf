@@ -23,6 +23,11 @@ Continuous integration builds and tests on Windows, macOS and Linux. These check
 
 Zotero loads one `bootstrap.js`, so it is generated from the modules in `src/` (constants, i18n, status/workflow, lifecycle, data, homepage, gallery, gallery previews, covers). Edit `src/`, then run `python scripts/bundle.py`; `scripts/test.py` fails if `bootstrap.js` is stale.
 
+- Plugin root (Zotero needs these at the top of the XPI): `manifest.json`, `bootstrap.js` (generated), `prefs.js`.
+- `content/`: gallery styles (`gallery.css`), the settings pane (`settings.xhtml`, `settings.js`, `settings.css`) and the collection-note renderer (`description.js`).
+- `src/`: the modules bundled into `bootstrap.js`. `vendor/`: bundled libraries. `icons/`: the plugin icon.
+- `scripts/`: bundle, test and build. `tests/`: automated tests and the layout fixture. `docs/`: images and the feature demo.
+
 ## Releasing
 
 `scripts/build.py` writes the XPI, its SHA-256 checksum and `updates.json`. Publish the XPI as a GitHub Release asset first, then commit the generated `updates.json` to the repository root. `tests/updates.py` validates the versioned download URL, compatibility range and exact XPI hash. Only stable releases go in the feed.

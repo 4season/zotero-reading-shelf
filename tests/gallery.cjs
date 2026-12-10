@@ -416,6 +416,29 @@ assert.equal(orderedGroup.empty.hidden, true);
 view.endDrag();
 assert.equal(orderedGroup.placeholder, null);
 assert.equal(orderedGroup.empty.hidden, false);
+assert.ok(!orderedGroup.grid.classes?.has?.("sl-drop-fill"));
+// An empty Eisenhower box: the drop box takes the box's inner height and its whole width.
+{
+  const box = { clientHeight: 300 };
+  const getStyle = view.win.getComputedStyle;
+  orderedGroup.grid.closest = selector => selector === ".sl-lane-body" ? box : null;
+  view.win.getComputedStyle = node => node === box ? { paddingTop: "12px", paddingBottom: "12px" } : getStyle(node);
+  second.node.fire("dragstart", { dataTransfer });
+  orderedGroup.section.fire("dragover", point);
+  assert.ok(orderedGroup.placeholder.classes.has("sl-drop-fill"));
+  assert.equal(orderedGroup.placeholder.style.minHeight, "276px");
+  view.endDrag();
+  // A box that already holds papers keeps the usual line marker and no drop box.
+  orderedGroup.cards = [first];
+  second.node.fire("dragstart", { dataTransfer });
+  orderedGroup.section.fire("dragover", point);
+  assert.ok(!orderedGroup.placeholder);
+  assert.equal(orderedGroup.line.hidden, false);
+  view.endDrag();
+  orderedGroup.cards = [];
+  delete orderedGroup.grid.closest;
+  view.win.getComputedStyle = getStyle;
+}
 console.log("Local status persistence, queue fallback and empty-list drop reservation passed");
 
 // Matrix lanes are independent of the queue and urgency; moving a card updates both classification and order.

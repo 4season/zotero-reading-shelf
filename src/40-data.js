@@ -4,7 +4,7 @@ function renderDescriptionMarkup(text) {
     const scope = Components.utils.Sandbox(Services.scriptSecurityManager.getSystemPrincipal(), {
       sandboxName: NAME + " description"
     });
-    for (const file of ["vendor/markdown-it.min.js", "description.js"]) {
+    for (const file of ["vendor/markdown-it.min.js", "content/description.js"]) {
       Services.scriptloader.loadSubScript(root + file, scope, "UTF-8");
     }
     descriptionRenderer = scope.createDescriptionRenderer(scope.markdownit, () => {

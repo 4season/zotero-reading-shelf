@@ -12,7 +12,7 @@ const borderControl={getAttribute:()=> 'matrixMode',setAttribute(){}};
 const shadowControl={getAttribute:()=> 'shadowStrength',setAttribute(){}};
 const document={getElementById:()=>root,addEventListener:(event,fn,capture)=>{assert.equal(capture,true);listeners.set(event,fn);}};
 const ctx=vm.createContext({document,Zotero:{Prefs:{get:key=>prefs.get(key),set:(key,value)=>prefs.set(key,value)}},setTimeout:fn=>fn()});
-vm.runInContext(fs.readFileSync(path.join(__dirname,'../settings.js'),'utf8'),ctx);
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../content/settings.js'),'utf8'),ctx);
 assert.equal(checkbox.attrs.label,undefined);
 const makeLabel=(localName,ko,en)=>({localName,attrs:{'data-sl-ko':ko,'data-sl-en':en,value:ko},hasAttribute(key){return key in this.attrs;},getAttribute(key){return this.attrs[key];},setAttribute(key,value){this.attrs[key]=value;}});
 const label=makeLabel('label','그림자','Shadow');

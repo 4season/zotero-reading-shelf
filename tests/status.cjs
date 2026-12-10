@@ -62,7 +62,7 @@ vm.runInContext(fs.readFileSync(path.join(__dirname,'../bootstrap.js'), 'utf8'),
     prefs.clear(); real.forEach((v, k) => prefs.set(k, v));
     ctx.Services = emptyServices;
   }
-  assert.equal(preferencesPane.stylesheets[0],"settings.css?v=1.2.1");
+  assert.equal(preferencesPane.stylesheets[0],"content/settings.css?v=1.2.1");
   assert.equal(menus[0].target,'main/library/item');
   assert.ok(observers.includes('extensions.reading-shelf.hideChildIndicator'));
   const a={libraryID:1,key:'A'},b={libraryID:1,key:'B'};

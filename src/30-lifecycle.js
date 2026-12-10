@@ -126,9 +126,9 @@ async function startup({ id, rootURI, version }) {
   Zotero.Reader.registerEventListener("renderToolbar", onReaderToolbar, id);
   await Zotero.PreferencePanes.register({
     pluginID: id,
-    src: "settings.xhtml",
-    scripts: ["settings.js"],
-    stylesheets: ["settings.css?v=" + encodeURIComponent(assetVersion)],
+    src: "content/settings.xhtml",
+    scripts: ["content/settings.js"],
+    stylesheets: ["content/settings.css?v=" + encodeURIComponent(assetVersion)],
     image: "icons/reading-shelf.svg",
     label: "Reading Shelf"
   }).catch(error => Zotero.logError(error));

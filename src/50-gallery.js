@@ -30,7 +30,7 @@ class Gallery {
     if (!this.container || !toolbar) return false;
     this.style = this.doc.createElementNS("http://www.w3.org/1999/xhtml", "link");
     this.style.rel = "stylesheet";
-    this.style.href = root + "gallery.css?v=" + encodeURIComponent(assetVersion);
+    this.style.href = root + "content/gallery.css?v=" + encodeURIComponent(assetVersion);
     this.doc.documentElement.append(this.style);
     this.applyMotion();
     this.toggle = this.button("Gallery", () => {
@@ -826,7 +826,13 @@ class Gallery {
       group.line.hidden = true;
       if (!group.placeholder) {
         group.placeholder = this.element("div", "sl-drop-placeholder", "Drop here");
-        group.placeholder.style.minHeight = Math.max(160, this.drag.node.getBoundingClientRect().height) + "px";
+        // Into an empty Eisenhower/presentation box, the drop box fills that box, however big it is.
+        // Next to papers (or in a bookshelf section), it stays the size of the dragged paper.
+        const box = group.cards?.length ? null : group.grid.closest?.(".sl-lane-body");
+        const style = box && this.win.getComputedStyle(box);
+        const inner = box ? box.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) : 0;
+        group.placeholder.classList.toggle("sl-drop-fill", inner > 0);
+        group.placeholder.style.minHeight = (inner > 0 ? inner : Math.max(160, this.drag.node.getBoundingClientRect().height)) + "px";
         group.emptyWasHidden = group.empty.hidden;
         group.empty.hidden = true;
         group.grid.append(group.placeholder);
