@@ -69,6 +69,8 @@ A top-level collection that has subcollections opens on a dashboard. Each subcol
 
 ### See notes and attachments at a glance
 
+<p align="center"><img src="docs/images/core-article-attachments.gif" width="100%" alt="Opening a paper&#39;s notes and attachments right under it, then right-clicking one in Zotero"></p>
+
 Click a paper that has notes or more than one attachment and they fan out as cards right beside it, with previews, so you can see what is attached without opening anything. Right-click any card, including these child cards, for Zotero's usual context menu (open in a new tab or window, show in Finder or in the library, and more). Double-click to open an attachment or note. Click an empty area to fold them away again. The opened paper follows you when you switch between **Gallery** and **Table**: open in one, and it is open in the other too, and closing it in one closes it in the other.
 
 ### Collection notes
