@@ -1,20 +1,19 @@
-# Reading Shelf 1.4.0 — Presentation mode and cleaner settings
+# Reading Shelf 1.5.0 — Homepage, publication year and text sizes
 
 **English** · [한국어](https://github.com/4season/zotero-reading-shelf/blob/main/RELEASE_NOTES.ko.md)
 
-![Turning on presentation mode and dragging a paper into the presentation lane in Zotero](https://raw.githubusercontent.com/4season/zotero-reading-shelf/main/docs/images/presentation-mode.gif)
+![A top-level collection shown as a homepage: one card per subcollection with its mode and reading progress, then the papers filed directly in the collection](https://raw.githubusercontent.com/4season/zotero-reading-shelf/main/docs/images/homepage-en.jpg)
 
 ## What's new
 
-- **Presentation mode.** A lane for the paper you will present at a journal club, lab meeting or seminar, plus a *Selected* status. Turn it on in the settings or with the button next to the mode switch; it can be remembered per collection. Optional: treat *Selected* papers as important and urgent, and return them to their previous status when the mode is turned off.
-- **Cleaner settings.** The Eisenhower and presentation options now share one layout, with a single short description under each. The Eisenhower border options are now disabled while Eisenhower mode is off; before, they stayed enabled whenever per-collection memory was on.
-- **Reading status in the table.** In a narrow column the status shows as a colored dot instead of clipped text. Closing the last reader tab now returns a paper to the status it had before it was opened.
-- **Layout options.** Optional equal lane heights, a presentation lane color, a hide option for the presentation button, and sorting that can also apply to the reading lanes.
-- **Internals.** The plugin source is split into modules under `src/` (bootstrap.js is generated from them), and preference access is centralized. No behavior change.
+- **Homepage.** A top-level collection with subcollections opens on a dashboard: one card per subcollection with its layout, number of papers, a progress bar and counts for every reading status, and the papers selected for presentation. Click a card or press Enter to open it. The papers filed directly in the top-level collection follow below in the usual layouts. Turn it off per collection with the **Homepage** button, or everywhere in the settings.
+- **Publication year.** Cards show the year next to the authors, e.g. *Raetzn et al. (2026)* — thanks to Raetzn for the idea. Long author lists are shortened but the year stays visible; papers without a year show the authors only. It can be turned off in the settings.
+- **Text sizes.** Titles and the author line each have their own size (small, medium, large, extra large). They apply on top of the card size slider, and the spacing between title and authors grows and shrinks with them.
+- **Fixes.** The settings page no longer shows the “Reading Shelf” heading twice.
 
 ## Update
 
-Same add-on ID, so Zotero updates it automatically when automatic plugin updates are on. Otherwise install **zotero-reading-shelf-1.4.0.xpi** via **⚙ → Install Plugin From File…**. Your settings are kept.
+Same add-on ID, so Zotero updates it automatically when automatic plugin updates are on. Otherwise install **zotero-reading-shelf-1.5.0.xpi** via **⚙ → Install Plugin From File…**. Your settings are kept.
 
 ## Known limits
 
