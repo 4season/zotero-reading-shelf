@@ -35,7 +35,7 @@ If another gallery plugin is installed and the two overlap, turn one of them off
 
 ### Arrange your reading list
 
-![Dragging a paper into the reading list on the bookshelf in Zotero](docs/images/core-article-bookshelf.gif)
+<p align="center"><img src="docs/images/core-article-bookshelf.gif" width="560" alt="Dragging a paper into the reading list on the bookshelf in Zotero"></p>
 
 - **Bookshelf:** papers you plan to read or are reading appear first, in your order. Other papers appear under *Unordered items*, and finished ones under *Completed*.
 - **Reorder:** drag a card, or use the + / − button on the card. With the − button focused (Tab to it), Alt + ←/→ moves the card.
@@ -49,7 +49,7 @@ If another gallery plugin is installed and the two overlap, turn one of them off
 
 Use the mode button next to **Sort** to switch the bookshelf to an Eisenhower layout: *Urgent & important* and *Important, not urgent* sit side by side, with the *Reading queue* below. Drag papers between them. Switch the same button back to return to the bookshelf.
 
-![Switching to the Eisenhower layout and moving papers between lanes in Zotero](docs/images/core-article-eisenhower.gif)
+<p align="center"><img src="docs/images/core-article-eisenhower.gif" width="560" alt="Switching to the Eisenhower layout and moving papers between lanes in Zotero"></p>
 
 A paper marked ★ (and ◷) sits in its lane because of those marks. The **−** button takes it off the reading order and clears its status, but it stays in the lane until you turn ★/◷ off or drag it to *Other items*; the button's tooltip says so.
 
@@ -57,19 +57,17 @@ By default the layout you pick applies to all collections. To remember a separat
 
 ### Presentation mode
 
-![Turning on presentation mode and dragging a paper into the presentation lane in Zotero](docs/images/presentation-mode.gif)
+<p align="center"><img src="docs/images/presentation-mode.gif" width="560" alt="Turning on presentation mode and dragging a paper into the presentation lane in Zotero"></p>
 
 For journal clubs, lab meetings and seminars: turn on **Presentation mode** in the settings (or with the button next to the mode switch) to add a lane for the paper you will present, at the far left (above the shelf in bookshelf mode). Drop one or more papers there, or set their status to *Selected*. Opening a selected paper keeps it in the lane. Optional settings treat *Selected* papers as important and urgent, and return them to their previous status when the mode is turned off. Like the Eisenhower layout, it can be remembered per collection.
 
 ### Homepage for a collection with subcollections
 
-![A top-level collection shown as a homepage: one card per subcollection with its mode and reading progress, then the papers filed directly in the collection](docs/images/homepage-en.jpg)
+<p align="center"><img src="docs/images/homepage-en.jpg" width="560" alt="A top-level collection shown as a homepage: one card per subcollection with its mode and reading progress, then the papers filed directly in the collection"></p>
 
 A top-level collection that has subcollections opens on a dashboard. Each subcollection gets a card with its layout (Eisenhower, presentation), the number of papers, a progress bar and counts per reading status, plus the papers selected for presentation. Click a card, or press Enter, to open that subcollection. Below the dashboard, the usual layouts arrange only the papers filed directly in the top-level collection. The **Homepage** button turns it off for one collection; the setting turns it off everywhere.
 
 ### See notes and attachments at a glance
-
-![Opening a paper's notes and attachments right under it, then right-clicking one in Zotero](docs/images/core-article-attachments.gif)
 
 Click a paper that has notes or more than one attachment and they fan out as cards right beside it, with previews, so you can see what is attached without opening anything. Right-click any card, including these child cards, for Zotero's usual context menu (open in a new tab or window, show in Finder or in the library, and more). Double-click to open an attachment or note. Click an empty area to fold them away again. The opened paper follows you when you switch between **Gallery** and **Table**: open in one, and it is open in the other too, and closing it in one closes it in the other.
 
@@ -94,8 +92,6 @@ Open Zotero's settings and choose **Reading Shelf** to:
 - adjust preview shadows (off, soft, medium, strong; dark mode optional).
 
 Settings that depend on another option are greyed out but keep their values.
-
-![Reading-status colors and reset in Zotero](docs/images/core-article-colors.gif)
 
 ## Your data and privacy
 
