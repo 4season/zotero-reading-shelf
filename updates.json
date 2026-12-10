@@ -3,9 +3,9 @@
     "reading-shelf@4season.github.io": {
       "updates": [
         {
-          "version": "1.5.2",
-          "update_link": "https://github.com/4season/zotero-reading-shelf/releases/download/v1.5.2/zotero-reading-shelf-1.5.2.xpi",
-          "update_hash": "sha256:3c37d4455a33beba377005bd83c0cb4c9b21a8428316f3ecf162c7f2e3c42cda",
+          "version": "1.5.3",
+          "update_link": "https://github.com/4season/zotero-reading-shelf/releases/download/v1.5.3/zotero-reading-shelf-1.5.3.xpi",
+          "update_hash": "sha256:d56f8c719130066ea2a4f2e4adc377e6315a465c3f71eca4dfdcedf02b5fba9a",
           "applications": {
             "zotero": {
               "strict_min_version": "10.0",

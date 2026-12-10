@@ -4,7 +4,7 @@
 <h1 align="center">Reading Shelf</h1>
 <p align="center">
   <a href="https://github.com/4season/zotero-reading-shelf/releases/latest"><img src="https://img.shields.io/github/v/release/4season/zotero-reading-shelf?label=version&amp;color=287d76" alt="Latest release"></a>
-  <a href="https://github.com/4season/zotero-reading-shelf/releases/tag/v1.5.2"><img src="https://img.shields.io/badge/released-2026--12--10-64748b" alt="Released on 2026-12-10"></a>
+  <a href="https://github.com/4season/zotero-reading-shelf/releases/tag/v1.5.3"><img src="https://img.shields.io/badge/released-2026--12--10-64748b" alt="Released on 2026-12-10"></a>
   <a href="https://www.zotero.org/"><img src="https://img.shields.io/badge/Zotero-10.x-bf3d47" alt="Zotero 10.x"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPLv3-385c8e" alt="AGPLv3 license"></a>
   <a href="https://github.com/4season/zotero-reading-shelf/actions/workflows/ci.yml"><img src="https://github.com/4season/zotero-reading-shelf/actions/workflows/ci.yml/badge.svg" alt="Portable checks"></a>
@@ -21,7 +21,7 @@ Reading Shelf는 Zotero의 컬렉션을 시각적인 서재 형태로 구성하�
 
 ## 설치
 
-1. [최신 버전](https://github.com/4season/zotero-reading-shelf/releases/latest)에서 `zotero-reading-shelf-1.5.2.xpi`를 내려받습니다.
+1. [최신 버전](https://github.com/4season/zotero-reading-shelf/releases/latest)에서 `zotero-reading-shelf-1.5.3.xpi`를 내려받습니다.
 2. Zotero에서 **도구 → 플러그인 → ⚙ → 파일에서 플러그인 설치…**를 선택하고 내려받은 파일을 고릅니다.
 3. 컬렉션을 선택하고 **갤러리**를 누르면 서재가 열립니다. 원래 목록으로 돌아가려면 **테이블**을 누릅니다.
 
