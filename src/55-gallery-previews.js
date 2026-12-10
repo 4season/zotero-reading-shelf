@@ -188,6 +188,6 @@ Object.assign(Gallery.prototype, {
     meter.value = percent;
     meter.setAttribute("aria-label", tr("Reading progress"));
     card.progress.title = page + " / " + pages + " " + tr("Pages");
-    card.progress.append(meter, this.element("span", "", percent + "%"));
+    card.progress.append(meter, this.element("span", "sl-progress-value", percent + "%"));
   }
 });

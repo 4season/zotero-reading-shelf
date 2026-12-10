@@ -56,10 +56,11 @@
     const presentation = currentMode(modes.presentation);
     const borders = matrix && Zotero.Prefs.get(prefix + "matrixBorders", true) !== false;
     const shadows = Zotero.Prefs.get(prefix + "shadowStrength", true) !== "off";
+    const progressBar = Zotero.Prefs.get(prefix + "hideProgress", true) !== true;
     for (const node of root.querySelectorAll("[data-sl-depends]")) {
       const dependency = node.getAttribute("data-sl-depends");
       node.disabled = !(dependency === "matrixMode" ? matrix : dependency === "matrixBorders" ? borders :
-        dependency === "presentationMode" ? presentation : shadows);
+        dependency === "presentationMode" ? presentation : dependency === "progressBar" ? progressBar : shadows);
       node.setAttribute("aria-disabled", String(node.disabled));
       const row = node.closest?.(".sl-setting-row");
       if (row) row.setAttribute("data-disabled", String(node.disabled));

@@ -308,6 +308,16 @@ for (const [size, value] of [["small", ".88em"], ["large", "1.12em"], ["xlarge",
 }
 prefs.delete("extensions.reading-shelf.bylineSize");
 console.log("Title and byline text size options, independence and fallback passed");
+// Reading progress bar: hiding the bar or only its percentage.
+for (const [key, className] of [["hideProgress", "sl-hide-progress"], ["hideProgressPercent", "sl-hide-progress-percent"]]) {
+  prefs.set("extensions.reading-shelf." + key, true);
+  view.applyVisibilitySettings();
+  assert.ok(view.gallery.classes.has(className));
+  prefs.delete("extensions.reading-shelf." + key);
+  view.applyVisibilitySettings();
+  assert.ok(!view.gallery.classes.has(className));
+}
+console.log("Progress bar hide and percentage options passed");
 for (const [key, className] of [
   ["hideCardButtons", "sl-hide-card-buttons"],
   ["hideChildIndicator", "sl-hide-child-indicator"],

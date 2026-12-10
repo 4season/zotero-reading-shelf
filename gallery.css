@@ -394,7 +394,9 @@
 .sl-hide-card-buttons .sl-order,
 .sl-hide-child-indicator .sl-cover[aria-expanded]::after,
 .sl-hide-size .sl-size,
-.sl-hide-sort .sl-sort {
+.sl-hide-sort .sl-sort,
+.sl-hide-progress .sl-progress,
+.sl-hide-progress-percent .sl-progress-value {
   display: none;
 }
 

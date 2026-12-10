@@ -6,6 +6,8 @@ pref("extensions.reading-shelf.hideChildIndicator", false);
 pref("extensions.reading-shelf.showYear", true);
 pref("extensions.reading-shelf.titleSize", "medium");
 pref("extensions.reading-shelf.bylineSize", "medium");
+pref("extensions.reading-shelf.hideProgress", false);
+pref("extensions.reading-shelf.hideProgressPercent", false);
 pref("extensions.reading-shelf.language", "en");
 pref("extensions.reading-shelf.hideEmptyStatus", true);
 pref("extensions.reading-shelf.matrixMode", false);

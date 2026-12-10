@@ -87,6 +87,7 @@ Open Zotero's settings and choose **Reading Shelf** to:
 
 - change card size, sorting, and which buttons and controls are shown (including the mode button);
 - show the publication year next to the authors, e.g. *Raetzn et al. (2026)* (on by default), and set the text size of titles and of the author line separately (small, medium, large, extra large). These sizes apply on top of the card size slider;
+- hide the reading progress bar under a paper, or only its percentage;
 - choose whether animations follow your system's "reduce motion" setting (the default), are always on, or are off. This helps on Windows, where animations are often switched off by the system;
 - set colors for *To read*, *Reading* and *Completed*, the ★ and ◷ buttons, and the Eisenhower borders, by color picker or `#RRGGBB` code, and reset one group or all colors;
 - adjust preview shadows (off, soft, medium, strong; dark mode optional).

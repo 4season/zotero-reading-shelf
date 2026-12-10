@@ -8,7 +8,9 @@ const VISIBILITY_PREFS = [
   ["hideSizeControl", "sl-hide-size"],
   ["hideSortControl", "sl-hide-sort"],
   ["hideModeControl", "sl-hide-mode"],
-  ["hidePresentationControl", "sl-hide-presentation"]
+  ["hidePresentationControl", "sl-hide-presentation"],
+  ["hideProgress", "sl-hide-progress"],
+  ["hideProgressPercent", "sl-hide-progress-percent"]
 ];
 const LEGACY_TAG = "zotero-syllabus-personal-reading-order";
 const MANAGED_NOTE_TAGS = [LEGACY_TAG, "zotero-syllabus", "zotero-syllabus-pinned-collection"];

@@ -1,19 +1,17 @@
-# Reading Shelf 1.5.0 — Homepage, publication year and text sizes
+# Reading Shelf 1.5.1 — Reading progress options and tidier settings
 
 **English** · [한국어](https://github.com/4season/zotero-reading-shelf/blob/main/RELEASE_NOTES.ko.md)
 
-![A top-level collection shown as a homepage: one card per subcollection with its mode and reading progress, then the papers filed directly in the collection](https://raw.githubusercontent.com/4season/zotero-reading-shelf/main/docs/images/homepage-en.jpg)
-
 ## What's new
 
-- **Homepage.** A top-level collection with subcollections opens on a dashboard: one card per subcollection with its layout, number of papers, a progress bar and counts for every reading status, and the papers selected for presentation. Click a card or press Enter to open it. The papers filed directly in the top-level collection follow below in the usual layouts. Turn it off per collection with the **Homepage** button, or everywhere in the settings.
-- **Publication year.** Cards show the year next to the authors, e.g. *Raetzn et al. (2026)* — thanks to Raetzn for the idea. Long author lists are shortened but the year stays visible; papers without a year show the authors only. It can be turned off in the settings.
-- **Text sizes.** Titles and the author line each have their own size (small, medium, large, extra large). They apply on top of the card size slider, and the spacing between title and authors grows and shrinks with them.
-- **Fixes.** The settings page no longer shows the “Reading Shelf” heading twice.
+- **Reading progress options.** In **Visibility**, hide the reading progress bar under a paper, or hide only its percentage so the bar fills the card width.
+- **Clearer settings.** The animation option is now called **Use animations**, and the dark-mode shadow checkbox sits above the shadow menu.
+
+Everything from 1.5.0 is included: the homepage for top-level collections, the publication year next to authors, and separate title and author text sizes.
 
 ## Update
 
-Same add-on ID, so Zotero updates it automatically when automatic plugin updates are on. Otherwise install **zotero-reading-shelf-1.5.0.xpi** via **⚙ → Install Plugin From File…**. Your settings are kept.
+Same add-on ID, so Zotero updates it automatically when automatic plugin updates are on. Otherwise install **zotero-reading-shelf-1.5.1.xpi** via **⚙ → Install Plugin From File…**. Your settings are kept.
 
 ## Known limits
 
