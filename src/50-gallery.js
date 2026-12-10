@@ -57,6 +57,15 @@ class Gallery {
     });
   }
 
+  // Item and status changes often arrive in bursts (sync, bulk edits); redraw the dashboard once per frame.
+  scheduleHome() {
+    if (!this.home || this.homeFrame != null) return;
+    this.homeFrame = this.win.requestAnimationFrame(() => {
+      this.homeFrame = null;
+      this.renderHome();
+    });
+  }
+
   sync() {
     if (this.pane.itemsView && !this.treeUpdate) {
       this.treeMount?.disconnect();
@@ -217,6 +226,8 @@ class Gallery {
     this.endDrag();
     if (this.sizeFrame != null) this.win.cancelAnimationFrame(this.sizeFrame);
     this.sizeFrame = null;
+    if (this.homeFrame != null) this.win.cancelAnimationFrame(this.homeFrame);
+    this.homeFrame = null;
     this.resizeObserver?.disconnect();
     this.resizeObserver = null;
     this.layoutWidth = 0;
@@ -232,6 +243,8 @@ class Gallery {
     this.gallery = null;
     this.sortControl = null;
     this.description = null;
+    this.homeSection = null;
+    this.home = false;
     if (this.descriptionDraft) this.descriptionDraft.editor = null;
     this.collection = null;
     this.sections = null;
@@ -263,6 +276,9 @@ class Gallery {
     this.gallery.dataset.equalLanes = String(getPref("matrixEqualHeight") === true);
     this.gallery.dataset.matrixBorders = String(getPref("matrixBorders") !== false);
     this.gallery.dataset.shadowDark = String(getPref("shadowDark") === true);
+    for (const [pref, property] of [["titleSize", "--sl-title-size"], ["bylineSize", "--sl-byline-size"]]) {
+      this.gallery.style.setProperty(property, TEXT_SIZES[getPref(pref)] || TEXT_SIZES.medium);
+    }
     for (const [key, fallback] of [["urgentColor", "#c76a6a"], ["laterColor", "#638ebd"], ["queueColor", "#789866"], ["presentationColor", "#f08c00"]]) {
       const value = getPref(key);
       this.gallery.style.setProperty("--sl-" + key, /^#[0-9a-f]{6}$/i.test(value || "") ? value : fallback);
@@ -337,8 +353,15 @@ class Gallery {
 
   render() {
     const data = readingData(this.collection);
+    // Homepage: the dashboard covers the subcollections, so the shelf below holds only the papers filed
+    // directly in this collection (even when Zotero shows items from subcollections in the table).
+    this.home = homepageModeFor(this.collection);
+    const direct = item => {
+      if (!this.home) return true;
+      try { return this.collection.hasItem(item.id); } catch (_) { return true; }
+    };
     const items = this.pane.itemsView.getSortedItems().filter(item =>
-      !item.deleted && (item.isRegularItem() || (item.isTopLevelItem() && (
+      !item.deleted && direct(item) && (item.isRegularItem() || (item.isTopLevelItem() && (
         item.isAttachment() || (item.isNote() && !MANAGED_NOTE_TAGS.some(tag => item.hasTag(tag))
           && !/^Personal reading order(?:$|\s)/i.test(item.getNoteTitle()))
       )))
@@ -369,6 +392,15 @@ class Gallery {
     presentation.setAttribute("aria-pressed", String(presentationModeFor(this.collection)));
     presentation.hidden = getPref("hidePresentationControl") === true;
     controls.append(this.sizeControl(), this.sortMenu(sort), mode, presentation);
+    if (homepageEligible(this.collection)) {
+      const homepage = this.button("Homepage", () => {
+        writePref(homepageKey(this.collection), !homepageModeFor(this.collection));
+        setPref("modeRevision", (getPref("modeRevision") || 0) + 1);
+      }, "sl-edit sl-homepage");
+      homepage.setAttribute("aria-pressed", String(this.home));
+      homepage.title = tr("Show the subcollection dashboard above this collection's own papers");
+      controls.append(homepage);
+    }
     header.append(controls);
     this.gallery.style.setProperty("--sl-card-gap", CARD_GAP + "px");
     this.gallery.append(header);
@@ -376,6 +408,16 @@ class Gallery {
     this.description = this.element("div", "sl-description");
     this.gallery.append(this.description);
     this.renderDescription(data.description);
+    this.gallery.dataset.home = String(this.home);
+    if (this.home) {
+      this.homeSection = this.element("section", "sl-home");
+      this.homeSection.setAttribute("aria-label", tr("Subcollections"));
+      this.gallery.append(this.homeSection);
+      this.renderHome();
+      const own = this.element("div", "sl-home-own");
+      own.append(this.element("h2", "", "Only in this collection"), this.element("span", "sl-home-count", papersLabel(items.filter(item => item.isRegularItem()).length)));
+      this.gallery.append(own);
+    }
     // With per-collection memory on, pin the mode the first time a collection is shown so that
     // later changes elsewhere (other collections, the global default) never alter it.
     if (getPref("rememberCollectionMode") === true &&
@@ -433,6 +475,80 @@ class Gallery {
       else this.expanded = null;
     }
     this.layoutCards(data.order);
+  }
+
+  // Dashboard cards: one per subcollection, with its remembered mode, reading progress and the papers
+  // chosen for presentation. Clicking a card opens that subcollection.
+  renderHome() {
+    if (!this.homeSection || !this.collection) return;
+    const grid = this.element("div", "sl-home-grid");
+    for (const child of childCollections(this.collection)) {
+      const summary = collectionSummary(child);
+      // A div, not a <button>: macOS draws native buttons at a fixed height, which clips the card.
+      const card = this.element("div", "sl-home-card");
+      card.setAttribute("role", "button");
+      card.tabIndex = 0;
+      card.dataset.collectionId = String(child.id);
+      const title = this.element("div", "sl-home-title");
+      const name = this.element("span", "sl-home-name");
+      name.textContent = child.name;
+      title.append(name);
+      if (summary.subcollections) title.append(this.element("span", "sl-home-sub", "+" + summary.subcollections));
+      const chips = this.element("div", "sl-home-chips");
+      chips.append(this.element("span", "sl-home-chip", summary.matrix ? "Eisenhower" : "Bookshelf"));
+      if (summary.presentation) chips.append(this.element("span", "sl-home-chip sl-home-chip-presentation", "Presentation"));
+      const done = summary.total ? Math.round(summary.completed / summary.total * 100) : 0;
+      const bar = this.element("div", "sl-home-bar");
+      bar.setAttribute("role", "img");
+      bar.setAttribute("aria-label", tr("Reading progress") + " " + done + "%");
+      for (const status of ["completed", "reading", "selected", "planned"]) {
+        if (!summary[status]) continue;
+        const part = this.element("span", "sl-home-bar-part");
+        part.style.width = (summary[status] / summary.total * 100) + "%";
+        part.style.background = workflowColor(status);
+        part.title = tr(STATUS_LABELS[status]) + " " + summary[status];
+        bar.append(part);
+      }
+      const stats = this.element("div", "sl-home-stats");
+      stats.append(this.element("span", "sl-home-total", papersLabel(summary.total)), this.element("span", "sl-home-done", done + "%"));
+      const facts = this.element("div", "sl-home-facts");
+      // Every status drawn in the bar gets a count below it, in the same order and color, then the
+      // open urgent / important papers.
+      for (const [key, label] of [["completed", "Completed"], ["reading", "Reading"], ["selected", "Selected"], ["planned", "To read"], ["urgent", "Urgent"], ["important", "Important"]]) {
+        if (!summary[key]) continue;
+        const fact = this.element("span", "sl-home-fact sl-home-fact-" + key);
+        fact.textContent = tr(label) + " " + summary[key];
+        fact.style.setProperty("--sl-fact-color", workflowColor(key));
+        facts.append(fact);
+      }
+      card.append(title, chips, stats, bar);
+      if (facts.children.length) card.append(facts);
+      if (summary.presenting.length) {
+        const presenting = this.element("div", "sl-home-presenting");
+        presenting.append(this.element("span", "sl-home-presenting-label", "Presentation"));
+        for (const paper of summary.presenting.slice(0, 2)) {
+          const node = this.element("span", "sl-home-paper");
+          node.textContent = paper;
+          presenting.append(node);
+        }
+        if (summary.presenting.length > 2) presenting.append(this.element("span", "sl-muted", "+" + (summary.presenting.length - 2)));
+        card.append(presenting);
+      }
+      card.title = tr("Open subcollection") + ": " + child.name;
+      const open = () => {
+        const tree = this.pane.collectionsView;
+        Promise.resolve(tree?.selectCollection ? tree.selectCollection(child.id) : tree?.selectByID?.("C" + child.id))
+          .catch(error => Zotero.logError(error));
+      };
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", event => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        open();
+      });
+      grid.append(card);
+    }
+    this.homeSection.replaceChildren(this.element("h2", "", "Subcollections"), grid);
   }
 
   sizeControl() {
@@ -990,8 +1106,14 @@ class Gallery {
     node.append(name);
     if (note) node.classList.add("sl-note-card");
     if (!child && !note) {
-      const byline = this.element("div", "sl-author", author || "No creator in Zotero");
-      byline.title = byline.textContent;
+      // Long author lists are shortened with an ellipsis, but the year always stays visible.
+      const year = getPref("showYear") !== false ? publicationYear(item) : "";
+      const byline = this.element("div", "sl-author");
+      const names = this.element("span", "sl-author-names");
+      names.textContent = author || tr("No creator in Zotero");
+      byline.append(names);
+      if (year) byline.append(this.element("span", "sl-author-year", "(" + year + ")"));
+      byline.title = bylineText(author, year);
       node.append(byline);
     }
     if (!note) node.append(progress);

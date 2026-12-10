@@ -1,6 +1,5 @@
 <groupbox id="sl-settings">
-
-  <label><html:h2>Reading Shelf</html:h2></label>
+  <!-- Zotero already shows the pane label "Reading Shelf" as this page's title. -->
   <hbox align="center"><label value="언어" data-sl-en="Language" data-sl-ko="언어"/>
     <menulist preference="extensions.reading-shelf.language" id="sl-language"><menupopup>
       <menuitem label="한국어" value="ko"/><menuitem label="English" value="en"/>
@@ -13,6 +12,7 @@
   <checkbox label="정렬 메뉴 숨기기" data-sl-en="Hide the sort menu" data-sl-ko="정렬 메뉴 숨기기" preference="extensions.reading-shelf.hideSortControl"/>
   <checkbox label="서재 모드 전환 버튼 숨기기" data-sl-en="Hide the bookshelf mode switch" data-sl-ko="서재 모드 전환 버튼 숨기기" preference="extensions.reading-shelf.hideModeControl"/>
   <checkbox label="발표 모드 전환 버튼 숨기기" data-sl-en="Hide the presentation mode switch" data-sl-ko="발표 모드 전환 버튼 숨기기" preference="extensions.reading-shelf.hidePresentationControl"/>
+  <checkbox label="저자 옆에 출판 연도 표시 (예: Raetzn et al. (2026))" data-sl-en="Show the publication year next to the authors (e.g. Raetzn et al. (2026))" data-sl-ko="저자 옆에 출판 연도 표시 (예: Raetzn et al. (2026))" preference="extensions.reading-shelf.showYear"/>
   <checkbox label="상태 없음과 꺼진 ★/◷는 마우스를 올리거나 키보드로 선택할 때만 표시" data-sl-en="Hide empty status and unset ★/◷ until hover or keyboard focus" data-sl-ko="상태 없음과 꺼진 ★/◷는 마우스를 올리거나 키보드로 선택할 때만 표시" preference="extensions.reading-shelf.hideEmptyStatus"/>
   </groupbox>
   <groupbox class="sl-settings-section"><label><html:h3 class="sl-settings-title" data-sl-en="Workflow" data-sl-ko="기능">기능</html:h3></label>
@@ -24,6 +24,7 @@
   <checkbox label="'선정됨'으로 표시한 논문은 기본적으로 중요·긴급으로 간주" data-sl-en="Treat “Selected” papers as important and urgent" data-sl-ko="'선정됨'으로 표시한 논문은 기본적으로 중요·긴급으로 간주" data-sl-depends="presentationMode" preference="extensions.reading-shelf.selectedImpliesUrgent"/>
   <checkbox label="발표 모드를 해제하면 '선정됨' 논문을 이전 상태로 되돌리기" data-sl-en="When presentation mode is turned off, return “Selected” papers to their previous status" data-sl-ko="발표 모드를 해제하면 '선정됨' 논문을 이전 상태로 되돌리기" preference="extensions.reading-shelf.presentationRevert"/>
   <checkbox label="컬렉션별로 아이젠하워 / 일반 서재 / 발표 모드 기억" data-sl-en="Remember Eisenhower / bookshelf / presentation mode per collection" data-sl-ko="컬렉션별로 아이젠하워 / 일반 서재 / 발표 모드 기억" preference="extensions.reading-shelf.rememberCollectionMode"/>
+  <checkbox label="하위 컬렉션이 있는 최상위 컬렉션을 홈페이지로 표시: 하위 컬렉션 대시보드 아래에 이 컬렉션에만 있는 자료" data-sl-en="Show top-level collections with subcollections as a homepage: a subcollection dashboard above the papers only in that collection" data-sl-ko="하위 컬렉션이 있는 최상위 컬렉션을 홈페이지로 표시: 하위 컬렉션 대시보드 아래에 이 컬렉션에만 있는 자료" preference="extensions.reading-shelf.homepageMode"/>
   </vbox>
   <vbox class="sl-settings-subgroup"><html:h4 data-sl-en="Reading" data-sl-ko="읽기">읽기</html:h4>
   <checkbox label="자료를 선택하면 부속 노트·첨부파일을 카드로 펼치기" data-sl-en="Expand child notes and attachments as cards when a paper is selected" data-sl-ko="자료를 선택하면 부속 노트·첨부파일을 카드로 펼치기" preference="extensions.reading-shelf.expandChildren"/>
@@ -37,6 +38,15 @@
     <menuitem label="시스템 설정 따르기" data-sl-en="Follow system" data-sl-ko="시스템 설정 따르기" value="system"/><menuitem label="항상 켜기" data-sl-en="Always on" data-sl-ko="항상 켜기" value="always"/><menuitem label="끄기" data-sl-en="Off" data-sl-ko="끄기" value="off"/>
   </menupopup></menulist></hbox>
   <description class="sl-settings-note" data-sl-en="If animations are missing, your system may have animations turned off (on Windows: Settings > Accessibility > Visual effects > Animation effects). Choose Always on to use them anyway." data-sl-ko="애니메이션이 보이지 않으면 시스템에서 애니메이션이 꺼져 있을 수 있습니다(Windows: 설정 > 접근성 > 시각 효과 > 애니메이션 효과). 그래도 사용하려면 항상 켜기를 선택하세요.">애니메이션이 보이지 않으면 시스템에서 애니메이션이 꺼져 있을 수 있습니다(Windows: 설정 &gt; 접근성 &gt; 시각 효과 &gt; 애니메이션 효과). 그래도 사용하려면 항상 켜기를 선택하세요.</description>
+  </vbox>
+  <vbox class="sl-settings-subgroup"><html:h4 data-sl-en="Card text size" data-sl-ko="카드 글자 크기">카드 글자 크기</html:h4>
+  <hbox class="sl-setting-row" align="center"><label value="제목" data-sl-en="Title" data-sl-ko="제목"/><menulist preference="extensions.reading-shelf.titleSize"><menupopup>
+    <menuitem label="작게" data-sl-en="Small" data-sl-ko="작게" value="small"/><menuitem label="보통" data-sl-en="Medium" data-sl-ko="보통" value="medium"/><menuitem label="크게" data-sl-en="Large" data-sl-ko="크게" value="large"/><menuitem label="아주 크게" data-sl-en="Extra large" data-sl-ko="아주 크게" value="xlarge"/>
+  </menupopup></menulist></hbox>
+  <hbox class="sl-setting-row" align="center"><label value="저자·연도" data-sl-en="Authors and year" data-sl-ko="저자·연도"/><menulist preference="extensions.reading-shelf.bylineSize"><menupopup>
+    <menuitem label="작게" data-sl-en="Small" data-sl-ko="작게" value="small"/><menuitem label="보통" data-sl-en="Medium" data-sl-ko="보통" value="medium"/><menuitem label="크게" data-sl-en="Large" data-sl-ko="크게" value="large"/><menuitem label="아주 크게" data-sl-en="Extra large" data-sl-ko="아주 크게" value="xlarge"/>
+  </menupopup></menulist></hbox>
+  <description class="sl-settings-note" data-sl-en="Applied on top of the card size slider: larger cards still enlarge their text, and these sizes stay as chosen." data-sl-ko="자료 크기 슬라이더와 따로 적용됩니다. 자료를 키우면 글자도 함께 커지고, 여기서 고른 비율은 그대로 유지됩니다.">자료 크기 슬라이더와 따로 적용됩니다. 자료를 키우면 글자도 함께 커지고, 여기서 고른 비율은 그대로 유지됩니다.</description>
   </vbox>
   <vbox class="sl-settings-subgroup"><html:h4 data-sl-en="Preview shadows" data-sl-ko="프리뷰 그림자">프리뷰 그림자</html:h4>
   <hbox class="sl-setting-row" align="center"><label value="그림자" data-sl-en="Shadow" data-sl-ko="그림자"/><menulist preference="extensions.reading-shelf.shadowStrength"><menupopup>

@@ -98,6 +98,7 @@ function refreshWorkflow(relayout = true) {
     tree?.tree?.invalidate?.();
     for (const card of view.cards.values()) view.refreshStatus(card);
     if (relayout && view.gallery) view.animateLayout(() => view.layoutCards(view.orderKeys));
+    if (view.home) view.scheduleHome();
   }
   if (infoRow) Zotero.ItemPaneManager.refreshInfoRow(infoRow);
 }

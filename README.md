@@ -61,6 +61,12 @@ By default the layout you pick applies to all collections. To remember a separat
 
 For journal clubs, lab meetings and seminars: turn on **Presentation mode** in the settings (or with the button next to the mode switch) to add a lane for the paper you will present, at the far left (above the shelf in bookshelf mode). Drop one or more papers there, or set their status to *Selected*. Opening a selected paper keeps it in the lane. Optional settings treat *Selected* papers as important and urgent, and return them to their previous status when the mode is turned off. Like the Eisenhower layout, it can be remembered per collection.
 
+### Homepage for a collection with subcollections
+
+![A top-level collection shown as a homepage: one card per subcollection with its mode and reading progress, then the papers filed directly in the collection](docs/images/homepage-en.jpg)
+
+A top-level collection that has subcollections opens on a dashboard. Each subcollection gets a card with its layout (Eisenhower, presentation), the number of papers, a progress bar and counts per reading status, plus the papers selected for presentation. Click a card, or press Enter, to open that subcollection. Below the dashboard, the usual layouts arrange only the papers filed directly in the top-level collection. The **Homepage** button turns it off for one collection; the setting turns it off everywhere.
+
 ### See notes and attachments at a glance
 
 ![Opening a paper's notes and attachments right under it, then right-clicking one in Zotero](docs/images/core-article-attachments.gif)
@@ -82,6 +88,7 @@ Notes longer than 100,000 characters are shown as plain text so Zotero stays res
 Open Zotero's settings and choose **Reading Shelf** to:
 
 - change card size, sorting, and which buttons and controls are shown (including the mode button);
+- show the publication year next to the authors, e.g. *Raetzn et al. (2026)* (on by default), and set the text size of titles and of the author line separately (small, medium, large, extra large). These sizes apply on top of the card size slider;
 - choose whether animations follow your system's "reduce motion" setting (the default), are always on, or are off. This helps on Windows, where animations are often switched off by the system;
 - set colors for *To read*, *Reading* and *Completed*, the ★ and ◷ buttons, and the Eisenhower borders, by color picker or `#RRGGBB` code, and reset one group or all colors;
 - adjust preview shadows (off, soft, medium, strong; dark mode optional).

@@ -184,6 +184,32 @@ const opened = [];
 view.open = async item => { opened.push(item.id); };
 const first = view.makeCard(a, "Kim");
 const second = view.makeCard(b, "");
+// Byline: authors with the publication year, unless the year is unknown or switched off.
+{
+  const byline = card => {
+    const node = card.node.children.find(child => child.className === "sl-author");
+    // The visible parts (names, then the year) must say the same as the tooltip.
+    assert.equal(node.children.map(part => part.textContent).join(" "), node.title);
+    return node.title;
+  };
+  const etAl = { ...b, id: 31, key: "Y31", getField: field => field === "year" ? "2025" : "" };
+  assert.equal(byline(view.makeCard(etAl, "Zhang et al.")), "Zhang et al. (2025)");
+  assert.equal(byline(first), "Kim");                       // "0000" means no year
+  assert.equal(byline(second), "No creator in Zotero (2015)");
+  assert.equal(ctx.publicationYear({ isRegularItem: () => true, getField: () => "" }), "");
+  assert.equal(ctx.publicationYear({ isRegularItem: () => true, getField: () => { throw new Error("no field"); } }), "");
+  assert.equal(ctx.publicationYear({ isRegularItem: () => false, getField: () => "2020" }), "");
+  prefs.set("extensions.reading-shelf.language", "ko");
+  assert.equal(byline(view.makeCard({ ...etAl, id: 32 }, "")), "등록된 저자 없음 (2025)");
+  // An author name that happens to match a UI string is shown as is, not translated.
+  assert.equal(byline(view.makeCard({ ...etAl, id: 33 }, "Note")), "Note (2025)");
+  prefs.set("extensions.reading-shelf.language", "en");
+  prefs.set("extensions.reading-shelf.showYear", false);
+  assert.equal(byline(view.makeCard({ ...etAl, id: 34 }, "Zhang et al.")), "Zhang et al.");
+  prefs.delete("extensions.reading-shelf.showYear");
+  for (const id of [31, 32, 33, 34]) view.cards.delete(id);
+}
+console.log("Byline publication year, missing years, language and the show-year option passed");
 // The plugin's own animation setting overrides the system "reduce motion" flag.
 {
   const key = "extensions.reading-shelf.motion";
@@ -268,6 +294,20 @@ assert.equal(view.gallery.dataset.matrixBorders, "false");
 prefs.set("extensions.reading-shelf.matrixBorders", true);
 view.applyVisibilitySettings();
 assert.equal(view.gallery.dataset.matrixBorders, "true");
+assert.equal(view.gallery.style["--sl-title-size"], "1em");
+assert.equal(view.gallery.style["--sl-byline-size"], "1em");
+for (const [size, value] of [["small", ".88em"], ["large", "1.12em"], ["xlarge", "1.25em"], ["bogus", "1em"]]) {
+  prefs.set("extensions.reading-shelf.bylineSize", size);
+  view.applyVisibilitySettings();
+  assert.equal(view.gallery.style["--sl-byline-size"], value);
+  assert.equal(view.gallery.style["--sl-title-size"], "1em");   // independent of each other
+  prefs.set("extensions.reading-shelf.titleSize", size);
+  view.applyVisibilitySettings();
+  assert.equal(view.gallery.style["--sl-title-size"], value);
+  prefs.delete("extensions.reading-shelf.titleSize");
+}
+prefs.delete("extensions.reading-shelf.bylineSize");
+console.log("Title and byline text size options, independence and fallback passed");
 for (const [key, className] of [
   ["hideCardButtons", "sl-hide-card-buttons"],
   ["hideChildIndicator", "sl-hide-child-indicator"],

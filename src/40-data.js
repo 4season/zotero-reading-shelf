@@ -95,6 +95,22 @@ function creatorLabel(item) {
   return names.join(" & ");
 }
 
+// Four-digit publication year of a reference, or "" (Zotero stores an unknown year as "" or "0000").
+function publicationYear(item) {
+  if (!item?.isRegularItem?.()) return "";
+  let year = "";
+  try { year = String(item.getField("year") ?? "").trim(); } catch (_) { return ""; }
+  return /^\d{4}$/.test(year) && year !== "0000" ? year : "";
+}
+// The card byline: "Zhang et al. (2025)". The year is left out when unknown or switched off.
+function bylineText(author, year) {
+  const name = author || tr("No creator in Zotero");
+  return year ? name + " (" + year + ")" : name;
+}
+// Card text size options. They multiply the card's own font size, which already follows the card size
+// slider, so the two settings stay independent and a larger card still scales its text along.
+const TEXT_SIZES = { small: ".88em", medium: "1em", large: "1.12em", xlarge: "1.25em" };
+
 function sortItems(items, option, authors) {
   if (option === "table" || !SORT_OPTIONS.has(option)) return items;
   const [field, direction] = option.split(":");

@@ -21,7 +21,7 @@ Continuous integration builds and tests on Windows, macOS and Linux. These check
 
 ## Source layout
 
-Zotero loads one `bootstrap.js`, so it is generated from the modules in `src/` (constants, i18n, status/workflow, lifecycle, data, gallery, gallery previews, covers). Edit `src/`, then run `python scripts/bundle.py`; `scripts/test.py` fails if `bootstrap.js` is stale.
+Zotero loads one `bootstrap.js`, so it is generated from the modules in `src/` (constants, i18n, status/workflow, lifecycle, data, homepage, gallery, gallery previews, covers). Edit `src/`, then run `python scripts/bundle.py`; `scripts/test.py` fails if `bootstrap.js` is stale.
 
 ## Releasing
 

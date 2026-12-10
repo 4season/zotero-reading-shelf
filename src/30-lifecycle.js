@@ -145,13 +145,13 @@ async function startup({ id, rootURI, version }) {
     const collection = scope === "*" ? null : Zotero.Collections.getByLibraryAndKey(Number(scope.slice(0, dot)), scope.slice(dot + 1));
     if (scope === "*" || collection) revertSelectedStatuses(collection);
   }, true));
-  for (const key of ["language", "matrixMode", "rememberCollectionMode", "hideEmptyStatus", "modeRevision", "journalClubMode", "journalGlow", "sortReadingOrder", "selectedImpliesUrgent", "expandChildren"]) {
+  for (const key of ["language", "matrixMode", "rememberCollectionMode", "hideEmptyStatus", "modeRevision", "journalClubMode", "journalGlow", "sortReadingOrder", "selectedImpliesUrgent", "expandChildren", "homepageMode", "showYear"]) {
     preferenceObservers.push(Zotero.Prefs.registerObserver(PREF + key, () => {
       for (const view of windows.values()) view.sync();
       refreshWorkflow();
     }, true));
   }
-  for (const key of ["shadowStrength", "shadowDark", "matrixBorders", "matrixEqualHeight", "presentationColor", "urgentColor", "laterColor", "queueColor", "plannedColor", "readingColor", "completedColor", "selectedColor", "importantColor", "urgencyColor"]) {
+  for (const key of ["titleSize", "bylineSize", "shadowStrength", "shadowDark", "matrixBorders", "matrixEqualHeight", "presentationColor", "urgentColor", "laterColor", "queueColor", "plannedColor", "readingColor", "completedColor", "selectedColor", "importantColor", "urgencyColor"]) {
     preferenceObservers.push(Zotero.Prefs.registerObserver(PREF + key, () => {
       for (const view of windows.values()) view.applyVisibilitySettings();
       if (Object.values(WORKFLOW_COLORS).some(([pref]) => pref === key)) refreshWorkflow(false);
@@ -176,7 +176,10 @@ async function startup({ id, rootURI, version }) {
       if (type === "tab" && event === "close") closeReaderTabs(ids);
       for (const view of windows.values()) {
         if (type === "tab" && event === "select") view.sync();
-        if (type === "collection" && view.collection && ids.includes(view.collection.id)) view.schedule();
+        // A top-level collection redraws when collections change (a subcollection added, renamed or removed
+        // can turn the homepage on or off); a homepage only refreshes its counts for filed or edited papers.
+        if (type === "collection" && view.collection && (ids.includes(view.collection.id) || !view.collection.parentID)) view.schedule();
+        if (type === "collection-item" || type === "item") view.scheduleHome();
         if (type === "item" && view.collection) {
           const parentID = view.expanded?.itemID ?? view.selection?.itemID;
           const parent = view.cards.get(parentID)?.item;
@@ -191,7 +194,7 @@ async function startup({ id, rootURI, version }) {
         }
       }
     }
-  }, ["tab", "setting", "collection", "item"], "reading-shelf");
+  }, ["tab", "setting", "collection", "collection-item", "item"], "reading-shelf");
   Zotero.uiReadyPromise.then(() => {
     if (!observerID) return;
     for (const window of Zotero.getMainWindows()) onMainWindowLoad({ window });
